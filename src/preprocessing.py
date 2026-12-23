@@ -8,7 +8,7 @@ import pandas as pd
 import numpy as np
 import joblib
 from sklearn.preprocessing import StandardScaler
-import config
+from . import config
 
 
 def load_data(data_path=None):

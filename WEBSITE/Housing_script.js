@@ -1,27 +1,51 @@
-function predict_prices() {
-    const area = parseFloat(document.getElementById("area").value);
-    const total_rooms = parseFloat(document.getElementById("rooms").value);
-    const stories = parseFloat(document.getElementById("stories").value);
-    const parkingValue = document.getElementById("parking").value;
-    const mainroadValue = document.getElementById("mainroad").value;
-    const has_parking = parkingValue === "YES" ? 1 : 0;
-    const mainroad = mainroadValue === "YES" ? 1 : 0;
+const form = document.getElementById("prediction-form");
+const result = document.getElementById("result");
 
-    if (area <= 0 || total_rooms <= 0) {
-        document.getElementById("result").innerText = "Area and total rooms must be > 0";
-        return;
-    }
+if (form && result) {
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
 
-    const log_area = Math.log(area);
-    const log_price = 
-        11.4929 +
-        0.3587 * log_area +
-        0.1020 * total_rooms +
-        0.0940 * stories +
-        0.0685 * has_parking +
-        0.1474 * mainroad;
+        if (!form.reportValidity()) {
+            return;
+        }
 
-    const price = Math.exp(log_price);
+        const area = Number(form.elements.area.value);
+        const rooms = Number(form.elements.rooms.value);
+        const stories = Number(form.elements.stories.value);
+        const hasParking = Number(form.elements.parking.value);
+        const mainroad = Number(form.elements.mainroad.value);
 
-    document.getElementById("result").innerText = `Predicted Price: ₹ ${price.toFixed(2)}`;
+        if (![area, rooms, stories].every(Number.isFinite) || area <= 0 || rooms <= 0 || stories <= 0) {
+            result.textContent = "Enter a valid positive number for area, rooms, and floors.";
+            result.dataset.state = "error";
+            return;
+        }
+
+        const logPrice =
+            11.4929 +
+            0.3587 * Math.log(area) +
+            0.1020 * rooms +
+            0.0940 * stories +
+            0.0685 * hasParking +
+            0.1474 * mainroad;
+        const price = Math.exp(logPrice);
+
+        if (!Number.isFinite(price)) {
+            result.textContent = "Estimate unavailable for these values. Check the property details and try again.";
+            result.dataset.state = "error";
+            return;
+        }
+
+        result.textContent = `Estimated price: ${new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0,
+        }).format(price)}`;
+        result.dataset.state = "success";
+    });
+
+    form.addEventListener("reset", () => {
+        result.textContent = "Your estimate will appear here.";
+        delete result.dataset.state;
+    });
 }

@@ -9,8 +9,7 @@ import joblib
 from sklearn.model_selection import train_test_split, cross_val_score, RepeatedKFold
 from sklearn.linear_model import ElasticNet, LinearRegression
 from sklearn.metrics import r2_score, mean_squared_error
-import config
-import preprocessing
+from . import config, preprocessing
 
 
 def train_model(X_train, y_train):

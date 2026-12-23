@@ -5,7 +5,7 @@ Provides functions to load the trained model and make predictions.
 import numpy as np
 import pandas as pd
 import joblib
-import config
+from . import config
 
 
 def load_model(model_path=None):
@@ -85,7 +85,7 @@ def make_prediction(area, total_rooms, stories, has_parking, mainroad,
     
     Example:
         >>> price = make_prediction(3000, 5, 2, 1, 1)
-        >>> print(f"Predicted price: ₹{price:,.2f}")
+        >>> print(f"Predicted price: INR {price:,.2f}")
     """
     # Load model if not provided
     if model is None:
@@ -242,7 +242,7 @@ def main():
     print(f"  On Main Road: {mainroad}")
     
     price = make_prediction(area, total_rooms, stories, has_parking, mainroad, model=model)
-    print(f"\nPredicted Price: ₹{price:,.2f}")
+    print(f"\nPredicted Price: INR {price:,.2f}")
     
     # Example 2: Batch prediction
     print("\n\nExample 2: Batch Prediction")
@@ -261,7 +261,7 @@ def main():
     prices = batch_predict(data, model=model)
     print("\nPredicted Prices:")
     for i, price in enumerate(prices):
-        print(f"  House {i+1}: ₹{price:,.2f}")
+        print(f"  House {i+1}: INR {price:,.2f}")
     
     print("\n" + "="*50 + "\n")
 
