@@ -15,4 +15,4 @@ python -m src.train
 python -m src.inference
 ```
 
-The training pipeline reads `data/raw/Housing.csv` and creates `models/` for the trained model and scaler.
+The training pipeline reads `data/Housing.csv` and creates `models/` for the trained model and scaler.

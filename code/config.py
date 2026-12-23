@@ -25,10 +25,10 @@ N_REPEATS = 10
 
 # ============ File Paths ============
 # Data paths
-DATA_PATH = PROJECT_ROOT / 'data' / 'raw' / 'Housing.csv'
+DATA_PATH = PROJECT_ROOT / 'data' / 'Housing.csv'
 
 # Model artifacts paths
-MODELS_DIR = PROJECT_ROOT / 'models'
+MODELS_DIR = PROJECT_ROOT / 'data' / 'models'
 MODEL_SAVE_PATH = MODELS_DIR / 'house_price_model.pkl'
 SCALER_SAVE_PATH = MODELS_DIR / 'scaler.pkl'
 

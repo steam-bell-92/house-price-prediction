@@ -1,44 +1,60 @@
 # House Price Prediction
 
-A house price prediction mini project with a Jupyter notebook, a reusable Python training pipeline, and a small static website.
+## Problem Statement
 
-## Project layout
+Housing attributes such as area, rooms, and parking availability make price estimation difficult without a consistent preprocessing and training workflow.
+
+## Solution
+
+**Problem:** Raw house records need transformation and repeatable model training.
+
+**Solution:** The project uses a Python preprocessing and training pipeline with linear or elastic-net regression and includes a static estimator interface.
+
+## Project Structure
 
 ```text
-data/raw/       Housing dataset
-images/         Project plots and images
-notebooks/      Exploratory analysis
-src/            Training, preprocessing, and prediction code
-WEBSITE/        Static home page and price estimator
-models/         Generated model artifacts (created during training)
+house-price-prediction/
+├── code/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── config.py
+│   ├── inference.py
+│   ├── model.ipynb
+│   ├── model.py
+│   ├── preprocessing.py
+│   └── train.py
+├── data/
+│   ├── Housing.csv
+│   └── images/
+├── web/
+│   ├── Housing.html
+│   ├── Housing_front.html
+│   ├── Housing_script.js
+│   └── Housing_style.css
+├── .gitignore
+├── LICENSE.md
+├── README.md
+└── requirements.txt
 ```
 
-## Run the Python pipeline
+## Tech Stack
 
-Install dependencies:
+- Python, pandas, NumPy
+- scikit-learn, joblib
+- matplotlib, seaborn, Plotly
+- HTML, CSS, JavaScript
+
+## Usage
 
 ```bash
 python -m pip install -r requirements.txt
+python -m code.train
+python -m code.inference
+python -m http.server 8000 --directory web
 ```
 
-Train and save the model:
+Open `http://localhost:8000/Housing_front.html` for the static interface.
 
-```bash
-python -m src.train
-```
+## License
 
-Run the inference example after training:
-
-```bash
-python -m src.inference
-```
-
-The dataset is read from `data/raw/Housing.csv`. Model files are written to `models/`.
-
-## Open the website
-
-Open `WEBSITE/Housing_front.html` in a browser and select **Try the predictor**. The static estimator uses the example coefficients from the notebook; it does not load the Python model artifacts.
-
-## Requirements
-
-Python dependencies are listed in `requirements.txt`. The website uses plain HTML, CSS, and JavaScript.
+Licensed under the MIT License. See [LICENSE.md](LICENSE.md).
